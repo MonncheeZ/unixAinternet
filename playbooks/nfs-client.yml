@@ -1,0 +1,31 @@
+---
+- name: Configure NFS client
+  hosts: dol
+  become: true
+
+  tasks:
+    - name: Install NFS packages
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+    - name: Unmount if mounted
+      ansible.posix.mount:
+        path: "{{ nfs_mount_point }}"
+        state: absent    
+
+    - name: Create mount point
+      ansible.builtin.file:
+        path: "{{ nfs_mount_point }}"
+        state: directory
+        mode: "0755"
+
+    - name: Mount remote NFS 
+      ansible.posix.mount:
+        src: "{{ nfs_remote_server }}:{{ nfs_remote_path }}"
+        path: "{{ nfs_mount_point }}"
+        fstype: nfs4
+        opts: _netdev,rw
+        state: mounted
+
+

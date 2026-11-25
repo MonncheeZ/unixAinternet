@@ -1,0 +1,15 @@
+---
+# Server
+nfs_exports:
+  - path: /srv/nfs/share
+    clients: "[2001:718:1c01::]/48"
+    options: "rw,sync,no_subtree_check"
+
+nfs_export_owner: monncheez      #filip1
+nfs_export_mode: "0777"
+nfs_firewall_zone: home
+
+# Klient
+nfs_remote_server: "kraj.nti.tul.cz"   
+nfs_remote_path: /srv/nfs/share
+nfs_mount_point: /srv/nfs/share-kraj
