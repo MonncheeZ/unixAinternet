@@ -1,0 +1,26 @@
+---
+- name: Install Docker and run test
+  hosts: dol
+  become: true
+
+  roles:
+    - role: docker
+
+  tasks:
+    - name: Run hello container
+      community.docker.docker_container:
+        name: hello
+        image: nginxdemos/hello
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ hello_port }}:80"
+          - "[::]:{{ hello_port }}:80"
+
+    - name: Allow hello port
+      ansible.posix.firewalld:
+        zone: "{{ hello_firewall_zone }}"
+        port: "{{ hello_port }}/tcp"
+        permanent: true
+        immediate: true
+        state: enabled

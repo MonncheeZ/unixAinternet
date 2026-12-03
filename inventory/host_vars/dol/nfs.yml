@@ -2,7 +2,7 @@
 # Server
 nfs_exports:
   - path: /srv/nfs/share
-    clients: "[2001:718:1c01::]/48"
+    clients: "kraj.nti.tul.cz"
     options: "rw,sync,no_subtree_check"
 
 nfs_export_owner: monncheez      #filip1

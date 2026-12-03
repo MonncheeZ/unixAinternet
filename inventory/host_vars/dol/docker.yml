@@ -1,0 +1,6 @@
+---
+docker_users:
+  - monncheez
+
+hello_port: 8080
+hello_firewall_zone: home
